@@ -29,13 +29,19 @@ Each example has a `pack.sh` that builds its `.pck` and packs a `.wasc`:
 cd roboblast && bash pack.sh
 ```
 
-It expects a built runtime in a sibling `godot-wasmcart` checkout. Point
-elsewhere with environment variables:
+It expects a built runtime in a sibling
+[wasmcart-godot](https://github.com/wasmcart/wasmcart-godot) checkout and the
+packer in a sibling [wasmcart](https://github.com/wasmcart/wasmcart) checkout.
+Point elsewhere with environment variables:
 
 ```bash
-GODOT_WASMCART=/path/to/godot-wasmcart bash pack.sh
-WASMCART_REPO=/path/to/wasmcart bash pack.sh   # or rely on npx wasmcart
+GODOT_WASMCART=/path/to/wasmcart-godot bash pack.sh
+WASMCART_REPO=/path/to/wasmcart bash pack.sh
 ```
+
+Each script names the cart's title, description and author at its top, and
+packs the example's `art/` directory (icon, cover, screenshots) when there is
+one. After a pack, wasmcart-pack lists what the cart still lacks.
 
 Needs wasmcart 0.10.2 or newer: each cart declares its resolution in the
 manifest, and older hosts do not pass that through to the runtime, so every
@@ -59,12 +65,26 @@ Vulkan renderers and a cart has no path to Vulkan.
 
 1. Author in Godot 4.4 with **Rendering > Renderer** set to **Compatibility**.
 2. Build a `.pck`, either by exporting from the editor or with `make_pck.mjs`.
-3. Pack it, declaring the viewport size your project uses:
+3. Make the cart's art in an `art/` directory outside the project: an
+   `icon.png` (square, 512 x 512), a `cover.png` (portrait 2:3, 600 x 900 or
+   more, with the game's name on it) and three to six `screenshot-N.png` of
+   real play. A cart carries its own pictures, and without them it is a blank
+   tile in every launcher. Sizes and the rest of the set are in wasmcart's
+   [art guide](https://github.com/wasmcart/wasmcart/blob/main/docs/art.md).
+4. Pack it, with the art, the words a launcher shows and the viewport size
+   your project uses, then check it:
 
 ```bash
-npx wasmcart pack --wasm godot.wasm --assets assets \
-  --name my-game --width 1280 --height 720 -o my-game.wasc
+npx wasmcart pack --wasm godot.wasm --assets assets --art art/ \
+  --name my-game --title "My Game" --description "What the game is, in a sentence." \
+  --author "Your Name" --width 1280 --height 720 -o my-game.wasc
+npx wasmcart check my-game.wasc     # lists what the cart still lacks
 ```
+
+`assets` holds the one file `game.pck`. Take the screenshots from the cart
+itself (`npx wasmcart my-game.wasc --frames 600 --shot art/screenshot-1.png`)
+and pack again. [AGENTS.md](AGENTS.md) is the whole loop as a checklist, for
+an agent making a cart.
 
 Design for **gamepad**: d-pad, face buttons and sticks. Godot's `Input` reads
 the host pad directly, and on a desktop the keyboard maps onto pad 1 so you
