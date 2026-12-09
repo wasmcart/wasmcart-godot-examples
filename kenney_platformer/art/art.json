@@ -1,0 +1,25 @@
+{
+  "icon": "icon.png",
+  "cover": "cover.png",
+  "background": "background.jpg",
+  "logo": "logo.png",
+  "title": "title.png",
+  "screenshots": [
+    {
+      "path": "screenshot-1.png",
+      "label": "On the grass island, between a row of coins and a brick block"
+    },
+    {
+      "path": "screenshot-2.png",
+      "label": "A double jump up into the brick block"
+    },
+    {
+      "path": "screenshot-3.png",
+      "label": "Leaping from the island to a falling platform"
+    },
+    {
+      "path": "screenshot-4.png",
+      "label": "Landing on the next platform beside a coin"
+    }
+  ]
+}

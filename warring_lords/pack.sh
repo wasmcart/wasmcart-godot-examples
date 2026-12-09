@@ -9,7 +9,7 @@ PROJ_DIR="${SCRIPT_DIR}/project"
 # What a launcher shows before it runs the cart. CART_AUTHOR sets the author.
 TITLE="Warring Lords"
 DESCRIPTION="Four players each defend a brick castle, deflecting a bouncing fireball with a shield."
-AUTHOR="${CART_AUTHOR:-}"
+AUTHOR="${CART_AUTHOR:-Luis Montes}"
 # The cart's pictures: art/ beside this script (icon.png, cover.png,
 # screenshot-1.png ..., or an art.json naming them; see ../AGENTS.md).
 ART_DIR="${SCRIPT_DIR}/art"

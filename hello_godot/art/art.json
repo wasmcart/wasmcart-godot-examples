@@ -1,0 +1,21 @@
+{
+  "icon": "icon.png",
+  "cover": "cover.png",
+  "background": "background.jpg",
+  "logo": "logo.png",
+  "title": "title.png",
+  "screenshots": [
+    {
+      "path": "screenshot-1.png",
+      "label": "The blue square crossing the screen"
+    },
+    {
+      "path": "screenshot-2.png",
+      "label": "The square bouncing off the bottom edge"
+    },
+    {
+      "path": "screenshot-3.png",
+      "label": "The square heading for a corner"
+    }
+  ]
+}

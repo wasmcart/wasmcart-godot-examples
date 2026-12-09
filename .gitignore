@@ -15,3 +15,6 @@ saves/
 # OS / editor
 .DS_Store
 *.swp
+
+# Frames tools/capture-art.mjs takes for tools/make-art.mjs
+.art-work/

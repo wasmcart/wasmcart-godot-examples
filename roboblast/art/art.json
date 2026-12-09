@@ -1,0 +1,29 @@
+{
+  "icon": "icon.png",
+  "cover": "cover.png",
+  "background": "background.jpg",
+  "logo": "logo.png",
+  "title": "title.png",
+  "screenshots": [
+    {
+      "path": "screenshot-1.png",
+      "label": "Five coins on the sandy path while a bee bot hovers by the cliff"
+    },
+    {
+      "path": "screenshot-2.png",
+      "label": "Close behind the robot as a bee bot dives in"
+    },
+    {
+      "path": "screenshot-3.png",
+      "label": "Face to face with a beetle bot among the pines"
+    },
+    {
+      "path": "screenshot-4.png",
+      "label": "The beetle bot charging across the clearing"
+    },
+    {
+      "path": "screenshot-5.png",
+      "label": "A bee bot circling past the tall pine"
+    }
+  ]
+}
