@@ -18,8 +18,17 @@ npx wasmcart roboblast/roboblast.wasc
 | [`warring_lords`](warring_lords) | 640x360 | four-player castle-defence arcade game, gamepad-driven |
 | [`hello_godot`](hello_godot) | 640x480 | hold the indicated button to boost |
 
-All five render through Godot's GLES3 Compatibility renderer, so draw calls
-reach the real GPU.
+## Renderer and WebGPU support
+
+Each of the five v0.3.0 carts uses Godot’s **Compatibility** renderer
+(GLES3 on native hosts, WebGL 2 in browsers). **WebGPU rendering is
+unavailable in this release.** A host that supports both APIs runs these
+carts through GL. A WebGPU-only host cannot run them.
+
+The [runtime](https://github.com/wasmcart/wasmcart-godot/blob/v0.3.0/platform/wasmcart/wasmcart_main.cpp)
+requests `opengl3` and reports `gpu_api = 1`. A WebGPU cart would need
+a renderer that calls wasmcart’s WebGPU imports and reports `gpu_api = 2`.
+Changing a launcher setting or repacking the same runtime cannot switch APIs.
 
 ## Building a cart
 
