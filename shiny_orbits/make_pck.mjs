@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * make_pck.mjs — Create a Godot 4.4 PCK file without the Godot editor.
+ * make_pck.mjs — Create a Godot 4.8 PCK file without the Godot editor.
  *
  * "Shiny Orbits" — 3D demo with metallic orbiting shapes, colored lights,
  * particles, starfield, custom shaders, 3D text, and controller input.
@@ -21,7 +21,7 @@ const files = {
 
 config/name="Shiny Orbits"
 run/main_scene="res://main.tscn"
-config/features=PackedStringArray("4.4")
+config/features=PackedStringArray("4.8")
 
 [display]
 
@@ -682,7 +682,7 @@ func _gen_audio() -> void:
 const PACK_HEADER_MAGIC = 0x43504447; // "GDPC"
 const PACK_FORMAT_VERSION = 2;
 const VERSION_MAJOR = 4;
-const VERSION_MINOR = 4;
+const VERSION_MINOR = 8;
 const VERSION_PATCH = 0;
 const ALIGNMENT = 32;
 

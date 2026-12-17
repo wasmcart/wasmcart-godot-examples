@@ -9,6 +9,11 @@ var active_molotovs := []
 
 static var _bottle_scene: Node = null
 
+static func release_template() -> void:
+	if is_instance_valid(_bottle_scene):
+		_bottle_scene.free()
+	_bottle_scene = null
+
 static func _load_bottle_scene() -> Node:
 	if _bottle_scene != null:
 		return _bottle_scene

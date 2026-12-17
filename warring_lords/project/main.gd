@@ -24,6 +24,10 @@ var powerups: PowerupManager
 var t_wall_a_end: float
 var t_corner_end: float
 
+func _exit_tree() -> void:
+	PlayerBuilder.release_template()
+	PowerupManager.release_template()
+
 func _ready() -> void:
 	var bounds := PlayerBuilder.compute_path_boundaries()
 	t_wall_a_end = bounds[0]

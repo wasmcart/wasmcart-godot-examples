@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * make_pck.mjs — Generic Godot 4.4 PCK builder.
+ * make_pck.mjs — Generic Godot 4.8 PCK builder.
  *
  * Walks a Godot project directory and packs all files into a valid .pck.
  * Supports both text and binary files (scripts, textures, models, audio).
@@ -20,7 +20,7 @@ import { join, relative } from 'path';
 const PACK_HEADER_MAGIC = 0x43504447; // "GDPC"
 const PACK_FORMAT_VERSION = 2;
 const VERSION_MAJOR = 4;
-const VERSION_MINOR = 4;
+const VERSION_MINOR = 8;
 const VERSION_PATCH = 0;
 const ALIGNMENT = 32;
 
@@ -61,6 +61,7 @@ function walkDir(dir, baseDir, insideGodotDir = false) {
       }
     } else {
       if (SKIP_FILES.has(entry)) continue;
+      if (insideGodotDir && !['uid_cache.bin', 'global_script_class_cache.cfg', 'extension_list.cfg'].includes(entry)) continue;
       const ext = entry.substring(entry.lastIndexOf('.'));
       if (SKIP_EXTENSIONS.has(ext)) continue;
       const relPath = relative(baseDir, fullPath).replace(/\\/g, '/');
@@ -91,19 +92,20 @@ const [projectDir, outputPath] = positional;
 console.log(`Scanning ${projectDir}...`);
 const fileEntries = walkDir(projectDir, projectDir);
 
-// Patch renderer if requested
+const project = fileEntries.find(e => e.path === 'res://project.godot');
+if (!project) throw new Error('Missing project.godot in ' + projectDir);
 if (patchRenderer) {
-  const projEntry = fileEntries.find(e => e.path === 'res://project.godot');
-  if (projEntry) {
-    let text = projEntry.data.toString('utf-8');
-    if (text.includes('forward_plus') || text.includes('Forward Plus')) {
-      text = text.replace(/renderer\/rendering_method\s*=\s*"forward_plus"/g,
-                          'renderer/rendering_method="gl_compatibility"');
-      text = text.replace(/"Forward Plus"/g, '"4.4"');
-      projEntry.data = Buffer.from(text, 'utf-8');
-      console.log('  Patched renderer → gl_compatibility');
-    }
+  // Projects can select Forward+ implicitly with no rendering section.
+  let text = project.data.toString('utf8')
+    .replace(/^config\/features=.*$/gm, line => line.replace(/"(Forward Plus|Mobile)"/g, '"GL Compatibility"'))
+    .replace(/^renderer\/rendering_method(?:\.\w+)?\s*=.*$/gm, line => line.split('=')[0] + '="gl_compatibility"');
+  if (!/^renderer\/rendering_method\s*=/m.test(text)) {
+    const setting = 'renderer/rendering_method="gl_compatibility"';
+    text = /^\[rendering\]\r?$/m.test(text)
+      ? text.replace(/^\[rendering\]\r?$/m, '[rendering]\n' + setting)
+      : text + '\n[rendering]\n' + setting + '\n';
   }
+  project.data = Buffer.from(text, 'utf8');
 }
 
 console.log(`Found ${fileEntries.length} files`);

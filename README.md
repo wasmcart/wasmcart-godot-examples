@@ -1,8 +1,8 @@
-# godot-wasmcart-examples
+# wasmcart-godot-examples
 
-Example carts for [godot-wasmcart](https://github.com/wasmcart/godot-wasmcart)
+Example carts for [wasmcart-godot](https://github.com/wasmcart/wasmcart-godot)
 — Godot 4 games running as [wasmcart](https://github.com/wasmcart/wasmcart)
-cartridges.
+cartridges. [Download the five playable carts](https://github.com/wasmcart/wasmcart-godot-examples/releases/latest).
 
 ```bash
 npx wasmcart roboblast/roboblast.wasc
@@ -16,7 +16,7 @@ npx wasmcart roboblast/roboblast.wasc
 | [`kenney_platformer`](kenney_platformer) | 1280x720 | 3D platformer — Kenney's starter kit, unmodified |
 | [`shiny_orbits`](shiny_orbits) | 640x480 | 3D scene: reflective floor, lit geometry, orbiting bodies |
 | [`warring_lords`](warring_lords) | 640x360 | four-player castle-defence arcade game, gamepad-driven |
-| [`hello_godot`](hello_godot) | 640x480 | the minimal cart |
+| [`hello_godot`](hello_godot) | 640x480 | hold the indicated button to boost |
 
 All five render through Godot's GLES3 Compatibility renderer, so draw calls
 reach the real GPU.
@@ -26,30 +26,46 @@ reach the real GPU.
 Each example has a `pack.sh` that builds its `.pck` and packs a `.wasc`:
 
 ```bash
-cd roboblast && bash pack.sh
+export GODOT_EDITOR=/path/to/godot-4.8
+bash roboblast/prepare.sh
+bash roboblast/pack.sh
 ```
 
-It expects a built runtime in a sibling
+Run `prepare.sh` for RoboBlast and Kenney Platformer after upgrading the editor or changing assets. The other examples pack directly.
+
+Each script expects a built runtime in a sibling
 [wasmcart-godot](https://github.com/wasmcart/wasmcart-godot) checkout and the
 packer in a sibling [wasmcart](https://github.com/wasmcart/wasmcart) checkout.
 Point elsewhere with environment variables:
 
 ```bash
-GODOT_WASMCART=/path/to/wasmcart-godot bash pack.sh
-WASMCART_REPO=/path/to/wasmcart bash pack.sh
+GODOT_WASMCART=/path/to/wasmcart-godot bash roboblast/pack.sh
+WASMCART_REPO=/path/to/wasmcart bash roboblast/pack.sh
 ```
 
 Each script names the cart's title, description and author at its top, and
 packs the example's `art/` directory (icon, cover, screenshots) when there is
 one. After a pack, wasmcart-pack lists what the cart still lacks.
 
-Needs wasmcart 0.10.2 or newer: each cart declares its resolution in the
-manifest, and older hosts do not pass that through to the runtime, so every
-cart falls back to 640x480.
+Alternatively, set `GODOT_WASM` to the absolute path of the released
+[godot.wasm](https://github.com/wasmcart/wasmcart-godot/releases/download/v0.3.0/godot.wasm).
+Use a current ABI v4 host with action imports. To import, test and package
+the whole collection, run `bash tools/build-all.sh` with the editor and
+runtime configured as above.
+
+## Optional controller prompts
+
+[Hello Godot](hello_godot/make_pck.mjs) shows how to display the position
+of a face button and use the same action for a speed boost. Copy
+[the helper](addons/wasmcart/prompt.gd) if useful. See the
+[API and fallback behavior](https://github.com/wasmcart/wasmcart-godot#optional-controller-prompts).
+Games can keep using raw input and their existing text.
+
+![Hello Godot showing the south face button and Hold to boost](hello_godot/art/screenshot-1.png)
 
 ## make_pck.mjs
 
-A pure-JS Godot 4.4 `.pck` builder. It walks a project directory and packs
+A pure-JS Godot 4.8 `.pck` builder. It walks a project directory and packs
 it, so **no Godot editor is needed** to produce a cart from a project that is
 already authored:
 
@@ -63,7 +79,7 @@ Vulkan renderers and a cart has no path to Vulkan.
 
 ## Making your own
 
-1. Author in Godot 4.4 with **Rendering > Renderer** set to **Compatibility**.
+1. Author in Godot 4.8 with **Rendering > Renderer** set to **Compatibility**.
 2. Build a `.pck`, either by exporting from the editor or with `make_pck.mjs`.
 3. Make the cart's art in an `art/` directory outside the project: an
    `icon.png` (square, 512 x 512), a `cover.png` (portrait 2:3, 600 x 900 or

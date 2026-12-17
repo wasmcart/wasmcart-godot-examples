@@ -1,6 +1,6 @@
 # Making a Godot cart: notes for agents
 
-For an agent building a Godot 4.4 game as a wasmcart cart (`.wasc`), from one
+For an agent building a Godot 4.8 game as a wasmcart cart (`.wasc`), from one
 of these examples or from scratch. If you copy an example out of this repo,
 copy this file with it. Adapted from the language-neutral guide,
 [wasmcart docs/AGENTS-cart.md](https://github.com/wasmcart/wasmcart/blob/main/docs/AGENTS-cart.md).
@@ -23,14 +23,14 @@ It reads `TITLE`, `DESCRIPTION` and `AUTHOR` from the top of the script, packs
 `wasmcart-godot` checkout beside this repo (`GODOT_WASMCART=/path` points
 elsewhere) and the packer in a `wasmcart` checkout beside it
 (`WASMCART_REPO=/path`). `roboblast` and `kenney_platformer` need
-`bash prepare.sh` first (it imports their assets with the Godot 4.4 editor,
+`bash prepare.sh` first (it imports their assets with the Godot 4.8 editor,
 `GODOT_EDITOR=/path/to/godot`). For a game of your own, the same steps by hand:
 
 ```bash
 # 0. once: build the runtime in a wasmcart-godot checkout (emcc and scons on PATH)
 bash build.sh    # -> godot/bin/godot.wasmcart.template_release.wasm32.nothreads.wasm
 
-# 1. build the .pck: export it from the Godot 4.4 editor, or with make_pck.mjs
+# 1. build the .pck: export it from the Godot 4.8 editor, or with make_pck.mjs
 #    here (no editor needed for a project whose assets are already imported)
 mkdir -p assets
 node make_pck.mjs my_project/ assets/game.pck --patch-renderer
@@ -51,6 +51,13 @@ npx wasmcart check my-game.wasc
 npx wasmcart my-game.wasc                                # window, audio, gamepad
 npx wasmcart my-game.wasc --frames 300 --shot out.png    # headless: 300 frames, then a PNG
 ```
+
+## Optional controller prompts
+
+For new face-button hints, consider `addons/wasmcart/prompt.gd`. Set
+`action`, `player` and `caption` before adding it to the HUD and use its
+`is_pressed()` for host remaps. See the README and Hello Godot. Preserve
+existing UI and input unless the project opts in.
 
 ## Godot specifics
 

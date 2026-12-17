@@ -45,6 +45,11 @@ static func compute_path_boundaries() -> Array:
 
 static var _knight_scene: Node = null
 
+static func release_template() -> void:
+	if is_instance_valid(_knight_scene):
+		_knight_scene.free()
+	_knight_scene = null
+
 static func _load_knight_scene() -> Node:
 	if _knight_scene != null:
 		return _knight_scene
